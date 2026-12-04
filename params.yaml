@@ -1,0 +1,57 @@
+
+# General configuration
+random_state: 42
+n_trials: 20
+cv_folds: 3
+
+# Data configuration
+data:
+  train_features: "data/processed/features/X_train.csv"
+  train_target: "data/processed/y_train.csv"
+  target_column: "salary_usd"
+
+# Preprocessing
+preprocessing:
+  numeric_strategy: "median"
+  categorical_strategy: "most_frequent"
+  scaling: "standard"
+
+# Regression models
+models:
+  - KNN
+  - DecisionTree
+  - SVR
+  - ExtraTrees
+  - RandomForest
+  - GradientBoosting
+
+# Optuna
+optuna:
+  direction: "maximize"
+  sampler: "TPESampler"
+
+# MLflow
+experiment_name: "AI_Job_Salary_Prediction"
+
+# Champion selection
+selection:
+  max_r2_gap: 0.10
+  r2_tolerance: 0.01
+  fallback_if_none_eligible: "smallest_gap"
+  weights:
+    model_size_mb: 0.30
+    training_time_seconds: 0.30
+    prediction_time_ms: 0.40
+
+# Measurement
+measurement:
+  training_time_repeats: 2
+  prediction_n_samples: 100
+  prediction_repeats: 3
+
+# Evaluation
+evaluation:
+  metrics:
+    - r2
+    - mae
+    - rmse

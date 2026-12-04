@@ -1,8 +1,18 @@
+# Python
 venv/
 .venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# MLflow
+mlflow.db
+mlflow.db-journal
 mlruns/
-.DS_Store
-Thumbs.db
+mlartifacts/
+
+# DVC cache
+.dvc/cache/
+
+# Temporary files
+*.log
