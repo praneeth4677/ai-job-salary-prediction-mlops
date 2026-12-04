@@ -1,0 +1,7 @@
+{
+    "model": "GradientBoosting",
+    "test_r2": 0.8870227197929291,
+    "test_mae": 14640.05714143404,
+    "test_rmse": 20299.000852892998,
+    "test_samples": 3000
+}

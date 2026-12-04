@@ -1,0 +1,12 @@
+{
+    "model": "GradientBoosting",
+    "train_r2": 0.924764720711488,
+    "validation_r2": 0.8842477303182105,
+    "r2_gap": 0.0405169903932775,
+    "mae": 14633.040127791808,
+    "rmse": 20486.125121701054,
+    "training_time_seconds": 11.500623399999313,
+    "prediction_time_ms": 0.04631899999367306,
+    "model_size_mb": 2.5728111267089844,
+    "model_path": "models\\GradientBoosting.pkl"
+}
