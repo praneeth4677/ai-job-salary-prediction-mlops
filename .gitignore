@@ -16,3 +16,11 @@ mlartifacts/
 
 # Temporary files
 *.log
+
+# Experiment databases
+experiments/*.db
+mlflow.db
+mlflow.db-journal
+
+# Model artifacts (DVC will manage them)
+models/

@@ -1,0 +1,6 @@
+outs:
+- md5: 4a429ec78a652589add8007f346149ea.dir
+  size: 2594145
+  nfiles: 1
+  hash: md5
+  path: ingested
