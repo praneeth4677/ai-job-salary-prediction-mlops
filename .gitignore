@@ -1,26 +1,39 @@
+
+# ==============================
 # Python
+# ==============================
 venv/
 .venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
+# ==============================
 # MLflow
+# ==============================
 mlflow.db
 mlflow.db-journal
 mlruns/
 mlartifacts/
 
-# DVC cache
+# ==============================
+# DVC
+# ==============================
 .dvc/cache/
 
-# Temporary files
-*.log
+# ==============================
+# Model artifacts
+# ==============================
+# Ignore model binaries
+/models/*.pkl
 
+# ==============================
 # Experiment databases
+# ==============================
 experiments/*.db
-mlflow.db
-mlflow.db-journal
 
-# Model artifacts (DVC will manage them)
-models/
+# ==============================
+# Temporary files
+# ==============================
+*.log
+/models
