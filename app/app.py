@@ -1,6 +1,6 @@
 
 import logging
-from datetime import date, timedelta
+from datetime import date, timedelta, datetime, timezone
 from pathlib import Path
 
 import joblib
@@ -14,9 +14,35 @@ import streamlit as st
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 MODEL_PATH = PROJECT_ROOT / "models" / "model.pkl"
+PREDICTION_LOG_PATH = (
+    PROJECT_ROOT / "data" / "monitoring" / "prediction_logs.csv"
+)
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+
+def log_prediction(input_df, prediction):
+    PREDICTION_LOG_PATH.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    log_df = input_df.copy()
+
+    log_df.insert(
+        0,
+        "timestamp",
+        datetime.now(timezone.utc).isoformat()
+    )
+
+    log_df["predicted_salary_usd"] = float(prediction)
+
+    log_df.to_csv(
+        PREDICTION_LOG_PATH,
+        mode="a",
+        header=not PREDICTION_LOG_PATH.exists(),
+        index=False
+    )
 
 
 # --------------------------------------------------
@@ -370,8 +396,12 @@ if submitted:
         # Predict using the complete saved pipeline
         prediction = model.predict(input_df)[0]
 
+
         if not pd.notna(prediction) or prediction <= 0:
             raise ValueError("The model returned an invalid salary.")
+        
+        # Save prediction to CSV
+        log_prediction(input_df, prediction)
 
         st.divider()
         st.subheader("Salary Prediction")

@@ -42,3 +42,5 @@ experiments/*.db
 venv/
 .venv/
 dvc-venv/
+
+data/monitoring/*.csv
