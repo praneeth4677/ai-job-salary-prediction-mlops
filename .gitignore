@@ -37,3 +37,8 @@ experiments/*.db
 # ==============================
 *.log
 /models
+
+# Virtual environments
+venv/
+.venv/
+dvc-venv/
